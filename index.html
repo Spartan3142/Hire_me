@@ -48,26 +48,6 @@
 </head>
 <body>
 
-    <!-- PRELOADER (Premium sahifa yuklanish animatsiyasi) -->
-    <div class="preloader" id="preloader" aria-hidden="true">
-        <div class="preloader-inner">
-            <div class="preloader-logo">DK</div>
-            <div class="preloader-bar-track">
-                <div class="preloader-bar-fill" id="preloaderBar"></div>
-            </div>
-        </div>
-    </div>
-    <!-- Preloader xavfsizlik himoyasi (Fallback timer) -->
-    <script>
-        setTimeout(function() {
-            var pl = document.getElementById('preloader');
-            if (pl && !pl.classList.contains('is-hidden')) {
-                pl.classList.add('is-hidden');
-                document.body.style.overflow = '';
-            }
-        }, 1200);
-    </script>
-
     <!-- Asosiy ilova romi (Dizayndagi qora karta) -->
     <main class="app-frame">
 
@@ -130,9 +110,7 @@
             <div class="hero__content">
                 <p class="hero__greeting" data-i18n="hero.greeting">Salom, men</p>
                 <h2 class="hero__name" data-i18n="hero.name">Diyorbek Kimsanov</h2>
-                <h1 class="hero__title">
-                    <span class="hero__title-typed" id="heroTypedText" data-i18n="hero.title">UI/UX dizayner</span><span class="hero__cursor" aria-hidden="true">|</span>
-                </h1>
+                <h1 class="hero__title" data-i18n="hero.title">UI/UX dizayner</h1>
 
                 <!-- Ijtimoiy tarmoqlar (Sof SVG ikonkalar) -->
                 <div class="hero__socials">
@@ -168,7 +146,7 @@
                 <!-- Tugmalar -->
                 <div class="hero__actions">
                     <button class="btn-primary" id="hireMeBtn" data-i18n="hero.contactBtn">Bog'lanish</button>
-                    <a href="assets/docs/Diyorbek_Kimsanov_CV.pdf" download="Diyorbek_Kimsanov_CV.pdf" class="btn-outline" id="downloadCvBtn" data-i18n="hero.cvBtn">CV yuklab olish</a>
+                    <button class="btn-outline" id="downloadCvBtn" data-i18n="hero.cvBtn">CV yuklab olish</button>
                 </div>
 
                 <!-- Statistika Card (Pastki qism) -->
@@ -211,7 +189,7 @@
         <section class="services-section" id="services">
 
             <!-- Sarlavha qismi -->
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-subtitle" data-i18n="services.subtitle">Xizmatlarim</span>
                 <h2 class="section-title" data-i18n="services.title">Sizga Qanday Yordam Bera Olaman?</h2>
                 <p class="section-desc" data-i18n="services.desc">
@@ -220,7 +198,7 @@
             </div>
 
             <!-- Interaktiv Filtrlash Tugmalari -->
-            <div class="services-filter reveal">
+            <div class="services-filter">
                 <button class="filter-btn active" data-filter="all" data-i18n="services.filterAll">Barchasi</button>
                 <button class="filter-btn" data-filter="design" data-i18n="services.filterDesign">UI/UX Dizayn</button>
                 <button class="filter-btn" data-filter="dev" data-i18n="services.filterDev">Frontend Dasturlash</button>
@@ -228,7 +206,7 @@
             </div>
 
             <!-- Xizmatlar Kartochkalari Gridi -->
-            <div class="services-grid reveal">
+            <div class="services-grid">
 
                 <!-- 1. UI/UX Dizayn -->
                 <div class="service-card is-active" data-category="design" 
@@ -345,7 +323,7 @@
 
         <!-- 4. ISH JARAYONI (HOW I WORK / PROCESS) BO'LIMI -->
         <section class="process-section" id="process">
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-subtitle" data-i18n="process.subtitle">Ish Jarayoni</span>
                 <h2 class="section-title" data-i18n="process.title">G'oyadan Mukammal Natijagacha</h2>
                 <p class="section-desc" data-i18n="process.desc">
@@ -353,7 +331,7 @@
                 </p>
             </div>
 
-            <div class="process-grid reveal">
+            <div class="process-grid">
                 <!-- 1-bosqich: Brifing & Tadqiqot -->
                 <div class="process-card">
                     <div class="process-card-top">
@@ -432,7 +410,7 @@
         <section class="about-section" id="about">
 
             <!-- Sarlavha qismi -->
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-subtitle" data-i18n="about.subtitle">Tanishuv</span>
                 <h2 class="section-title" data-i18n="about.title">Men Haqimda</h2>
                 <p class="section-desc" data-i18n="about.desc">
@@ -440,7 +418,7 @@
                 </p>
             </div>
 
-            <div class="about-grid reveal">
+            <div class="about-grid">
 
                 <!-- Chap ustun: Hikoya va qisqa ma'lumotlar -->
                 <div class="about-story">
@@ -640,7 +618,7 @@
         <section class="portfolio-section" id="portfolio">
 
             <!-- Sarlavha qismi -->
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-subtitle" data-i18n="portfolio.subtitle">Portfolio</span>
                 <h2 class="section-title" data-i18n="portfolio.title">Bajarilgan So'nggi Loyihalar</h2>
                 <p class="section-desc" data-i18n="portfolio.desc">
@@ -657,7 +635,7 @@
             </div>
 
             <!-- Loyihalar Gridi -->
-            <div class="projects-grid reveal">
+            <div class="projects-grid">
 
                 <!-- 1-Loyiha: Fintech Dashboard -->
                 <div class="project-card" data-pcategory="ui" data-project-id="fintech">
@@ -667,7 +645,6 @@
                             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=700&auto=format&fit=crop" 
                             alt="Fintech Dashboard UI" 
                             class="project-img"
-                            loading="lazy"
                         >
                     </div>
                     <div class="project-content">
@@ -697,7 +674,6 @@
                             src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=700&auto=format&fit=crop" 
                             alt="E-Commerce veb-sayti" 
                             class="project-img"
-                            loading="lazy"
                         >
                     </div>
                     <div class="project-content">
@@ -727,7 +703,6 @@
                             src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=700&auto=format&fit=crop" 
                             alt="Smart Delivery Mobile App" 
                             class="project-img"
-                            loading="lazy"
                         >
                     </div>
                     <div class="project-content">
@@ -757,7 +732,6 @@
                             src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=700&auto=format&fit=crop" 
                             alt="Crypto & Web3 Platform" 
                             class="project-img"
-                            loading="lazy"
                         >
                     </div>
                     <div class="project-content">
@@ -787,7 +761,6 @@
                             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=700&auto=format&fit=crop" 
                             alt="Arxitektura portfoliosi veb-sayti" 
                             class="project-img"
-                            loading="lazy"
                         >
                     </div>
                     <div class="project-content">
@@ -817,7 +790,6 @@
                             src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=700&auto=format&fit=crop" 
                             alt="Fitness Tracker App" 
                             class="project-img"
-                            loading="lazy"
                         >
                     </div>
                     <div class="project-content">
@@ -845,7 +817,7 @@
 
         <!-- 6. MIJOZLAR SHARHLARI (TESTIMONIALS / REVIEWS) BO'LIMI -->
         <section class="testimonials-section" id="testimonials">
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-subtitle" data-i18n="testimonials.subtitle">Mijozlar Fikri</span>
                 <h2 class="section-title" data-i18n="testimonials.title">Hamkorlar Nima Deyishadi?</h2>
                 <p class="section-desc" data-i18n="testimonials.desc">
@@ -853,27 +825,7 @@
                 </p>
             </div>
 
-            <div class="testimonials-carousel-wrapper reveal" id="testimonialsSlider">
-                <!-- Navigatsiya va Slayd hisoblagich -->
-                <div class="testimonials-carousel-nav">
-                    <div class="testimonials-counter-badge" aria-label="Sharhlar hisoblagichi">
-                        <span id="testimonialCurrentNum">01</span>
-                        <span class="sep">/</span>
-                        <span id="testimonialTotalNum">03</span>
-                    </div>
-                    <div class="testimonials-nav-buttons">
-                        <button class="testimonial-arrow-btn prev" id="testimonialPrevBtn" type="button" aria-label="Oldingi sharh">
-                            <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                        </button>
-                        <button class="testimonial-arrow-btn next" id="testimonialNextBtn" type="button" aria-label="Keyingi sharh">
-                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Slayder treki va kartalari -->
-                <div class="testimonials-track-viewport" id="testimonialsViewport">
-                    <div class="testimonials-track" id="testimonialsTrack">
+            <div class="testimonials-grid">
                 <!-- 1-Sharh -->
                 <div class="testimonial-card">
                     <div>
@@ -993,21 +945,12 @@
                         </div>
                     </div>
                 </div>
-                    </div>
-                </div>
-
-                <!-- Nuqtali indikatorlar (Dots) -->
-                <div class="testimonials-dots" id="testimonialsDots" role="tablist" aria-label="Sharhlar navigatsiyasi">
-                    <button class="testimonial-dot is-active" data-index="0" role="tab" aria-selected="true" aria-label="1-sharh"></button>
-                    <button class="testimonial-dot" data-index="1" role="tab" aria-selected="false" aria-label="2-sharh"></button>
-                    <button class="testimonial-dot" data-index="2" role="tab" aria-selected="false" aria-label="3-sharh"></button>
-                </div>
             </div>
         </section>
 
         <!-- 7. LOYIHA NARXI KALKULYATORI (PROJECT COST ESTIMATOR) -->
         <section class="calculator-section" id="calculator">
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-subtitle" data-i18n="calculator.subtitle">Narx Kalkulyatori</span>
                 <h2 class="section-title" data-i18n="calculator.title">Loyiha Byudjetini Hisoblang</h2>
                 <p class="section-desc" data-i18n="calculator.desc">
@@ -1015,7 +958,7 @@
                 </p>
             </div>
 
-            <div class="calculator-grid reveal">
+            <div class="calculator-grid">
                 <!-- Chap ustun: Tanlovlar (Options) -->
                 <div class="calc-options">
                     
@@ -1209,7 +1152,7 @@
 
         <!-- 8. KO'P BERILADIGAN SAVOLLAR (FAQ ACCORDION) -->
         <section class="faq-section" id="faq">
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-subtitle" data-i18n="faq.subtitle">FAQ</span>
                 <h2 class="section-title" data-i18n="faq.title">Ko'p Beriladigan Savollar</h2>
                 <p class="section-desc" data-i18n="faq.desc">
@@ -1217,7 +1160,7 @@
                 </p>
             </div>
 
-            <div class="faq-accordion reveal" id="faqAccordion">
+            <div class="faq-accordion" id="faqAccordion">
                 <!-- Savol 1 (Boshida ochiq holatda) -->
                 <div class="faq-item is-open">
                     <button class="faq-header" type="button" aria-expanded="true">
@@ -1314,7 +1257,7 @@
         <section class="contact-section" id="contact">
 
             <!-- Sarlavha qismi -->
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-subtitle" data-i18n="contact.subtitle">Aloqa</span>
                 <h2 class="section-title" data-i18n="contact.title">Keling, Birgalikda Ishlaymiz!</h2>
                 <p class="section-desc" data-i18n="contact.desc">
@@ -1322,7 +1265,7 @@
                 </p>
             </div>
 
-            <div class="contact-grid reveal">
+            <div class="contact-grid">
 
                 <!-- Chap ustun: Aloqa ma'lumotlari -->
                 <div class="contact-info-panel">
@@ -1655,16 +1598,6 @@
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
-
-    <!-- 12. TOAST BILDIRISHNOMA (Toast Notification) -->
-    <div class="toast-notification" id="toastNotification" role="status" aria-live="polite">
-        <div class="toast-content">
-            <div class="toast-icon">
-                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </div>
-            <span class="toast-message" id="toastMessage">CV muvaffaqiyatli yuklab olinmoqda...</span>
-        </div>
-    </div>
 
     <!-- Tarjima ma'lumotlari -->
     <script src="js/translations.js" defer></script>

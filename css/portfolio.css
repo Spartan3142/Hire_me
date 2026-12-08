@@ -56,7 +56,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-md);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -103,14 +102,13 @@ body {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: clamp(0.75rem, 1.2vw, 1.25rem);
+    gap: var(--spacing-xl);
 }
 
 .nav-link {
     font-size: var(--font-size-sm);
     color: var(--color-text-muted);
     font-weight: 500;
-    white-space: nowrap;
     transition: color var(--transition-fast);
 }
 
@@ -129,9 +127,8 @@ body {
     color: #ffffff;
     font-size: var(--font-size-sm);
     font-weight: 600;
-    padding: 0.6rem 1.4rem;
+    padding: 0.6rem 1.6rem;
     border-radius: var(--radius-sm);
-    white-space: nowrap;
     transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 

@@ -9,219 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('Portfolio va Xizmatlar bo\'limi muvaffaqiyatli ishga tushdi!');
 
     // ============================================
-    // 0. PRELOADER (Sahifa yuklash animatsiyasi)
-    // ============================================
-    const preloader = document.querySelector('#preloader');
-    const preloaderBar = document.querySelector('#preloaderBar');
-
-    const dismissPreloader = () => {
-        if (preloaderBar) preloaderBar.style.width = '100%';
-        setTimeout(() => {
-            if (preloader) {
-                preloader.classList.add('is-hidden');
-                // Sahifa siyrilish blokirovkasini olib tashlash
-                document.body.style.overflow = '';
-            }
-        }, 300);
-    };
-
-    // Preloader progress simulyatsiyasi
-    if (preloader && preloaderBar) {
-        document.body.style.overflow = 'hidden';
-        let progress = 0;
-        const preloaderInterval = setInterval(() => {
-            progress += Math.random() * 18 + 6;
-            if (progress > 90) progress = 90;
-            preloaderBar.style.width = progress + '%';
-        }, 150);
-
-        if (document.readyState === 'complete') {
-            clearInterval(preloaderInterval);
-            dismissPreloader();
-        } else {
-            window.addEventListener('load', () => {
-                clearInterval(preloaderInterval);
-                dismissPreloader();
-            });
-
-            // Xavfsizlik uchun 2.5 soniyadan keyin majburan yopish
-            setTimeout(() => {
-                clearInterval(preloaderInterval);
-                dismissPreloader();
-            }, 2500);
-        }
-    }
-
-    // ============================================
-    // 0.1 GLOBAL STATE & SOZLAMALAR
-    // ============================================
-    const THEME_STORAGE_KEY = 'portfolio_theme';
-    const LANG_STORAGE_KEY = 'portfolio_lang';
-    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'uz';
-    let activeCaseStudyId = null;
-
-    // ============================================
-    // 0.2 MAVZU (DARK / LIGHT MODE) BOSHQARUVI
-    // ============================================
-    const themeToggleBtn = document.querySelector('#themeToggleBtn');
-    const rootHtml = document.documentElement;
-    const metaThemeColor = document.querySelector('#metaThemeColor');
-
-    const updateThemeMeta = (theme) => {
-        if (metaThemeColor) {
-            metaThemeColor.setAttribute('content', theme === 'light' ? '#f4f5f8' : '#121212');
-        }
-    };
-
-    // Boshlang'ich meta theme-color ni tekshirish
-    updateThemeMeta(rootHtml.getAttribute('data-theme') || 'dark');
-
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = rootHtml.getAttribute('data-theme') || 'dark';
-            const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-            rootHtml.setAttribute('data-theme', nextTheme);
-            localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-            updateThemeMeta(nextTheme);
-        });
-    }
-
-    // ============================================
-    // 0.3 KO'PTILLILIK (LANGUAGE SWITCHER: UZ / EN)
-    // ============================================
-    const langButtons = document.querySelectorAll('.lang-btn');
-
-    function getNestedTranslation(obj, path) {
-        return path.split('.').reduce((prev, curr) => (prev ? prev[curr] : undefined), obj);
-    }
-
-    function applyTranslations(lang) {
-        if (!window.portfolioTranslations || !window.portfolioTranslations[lang]) return;
-        const dict = window.portfolioTranslations[lang];
-        currentLang = lang;
-        document.documentElement.setAttribute('lang', lang);
-
-        // Tugmalardagi aktiv holatni yangilash
-        langButtons.forEach(btn => {
-            if (btn.getAttribute('data-lang') === lang) {
-                btn.classList.add('active');
-            } else {
-                btn.classList.remove('active');
-            }
-        });
-
-        // Sahifa sarlavhasini (Title) yangilash
-        if (dict.meta && dict.meta.title) {
-            document.title = dict.meta.title;
-        }
-
-        // Oddiy matn elementlarini [data-i18n] yangilash
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            const translation = getNestedTranslation(dict, key);
-            if (translation !== undefined) {
-                el.textContent = translation;
-            }
-        });
-
-        // HTML elementlarini [data-i18n-html] yangilash
-        document.querySelectorAll('[data-i18n-html]').forEach(el => {
-            const key = el.getAttribute('data-i18n-html');
-            const translation = getNestedTranslation(dict, key);
-            if (translation !== undefined) {
-                el.innerHTML = translation;
-            }
-        });
-
-        // Placeholder atributlarini [data-i18n-placeholder] yangilash
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-            const key = el.getAttribute('data-i18n-placeholder');
-            const translation = getNestedTranslation(dict, key);
-            if (translation !== undefined) {
-                el.setAttribute('placeholder', translation);
-            }
-        });
-
-        // Xizmatlar panelini faol karta bo'yicha yangilash
-        const activeCard = document.querySelector('.service-card.is-active') || document.querySelector('.service-card');
-        if (activeCard && typeof updateServiceDetail === 'function') {
-            updateServiceDetail(activeCard);
-        }
-
-        // Agar Case Study modal ochiq bo'lsa, uni ham yangi til bo'yicha darhol yangilash
-        if (activeCaseStudyId && typeof renderCaseStudy === 'function') {
-            renderCaseStudy(activeCaseStudyId);
-        }
-
-        // Kalkulyator hisobini yangi til bo'yicha yangilash
-        if (typeof updateCalculator === 'function') {
-            updateCalculator();
-        }
-
-        // Yuqoriga qaytish va tezkor aloqa tugmalari aria-label
-        const scrollTopBtnEl = document.querySelector('#scrollTopBtn');
-        if (dict.scrollTop && dict.scrollTop.ariaLabel && scrollTopBtnEl) {
-            scrollTopBtnEl.setAttribute('aria-label', dict.scrollTop.ariaLabel);
-        }
-        const quickConnectPillEl = document.querySelector('#quickConnectPill');
-        if (dict.quickConnect && dict.quickConnect.btnText && quickConnectPillEl) {
-            quickConnectPillEl.setAttribute('aria-label', dict.quickConnect.btnText);
-        }
-
-        // Sharhlar navigatsiya tugmalari aria-label
-        const testimonialPrevBtnEl = document.querySelector('#testimonialPrevBtn');
-        const testimonialNextBtnEl = document.querySelector('#testimonialNextBtn');
-        if (dict.testimonials && testimonialPrevBtnEl && testimonialNextBtnEl) {
-            if (dict.testimonials.prevBtn) testimonialPrevBtnEl.setAttribute('aria-label', dict.testimonials.prevBtn);
-            if (dict.testimonials.nextBtn) testimonialNextBtnEl.setAttribute('aria-label', dict.testimonials.nextBtn);
-        }
-
-        // Hero Typewriter matnini darhol yangilash
-        if (typeof updateTypewriterLanguage === 'function') {
-            updateTypewriterLanguage();
-        }
-    }
-
-    // Til tugmalarini bosish hodisasi
-    langButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const selectedLang = btn.getAttribute('data-lang');
-            if (selectedLang && selectedLang !== currentLang) {
-                applyTranslations(selectedLang);
-                localStorage.setItem(LANG_STORAGE_KEY, selectedLang);
-            }
-        });
-    });
-
-    // Boshlang'ich yuklashda saqlangan tilni qo'llash
-    applyTranslations(currentLang);
-
-    // ============================================
-    // 0.4 SCROLL-REVEAL (Kirish animatsiyalari)
-    // ============================================
-    const revealElements = document.querySelectorAll('.reveal');
-
-    if ('IntersectionObserver' in window && revealElements.length > 0) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-revealed');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-    } else {
-        // Qo'llab-quvvatlanmasa, darhol ko'rsatish
-        revealElements.forEach(el => el.classList.add('is-revealed'));
-    }
-
-    // ============================================
     // 1. NAVIGATSIYA (Sticky Navbar, Smooth Scroll va ScrollSpy)
     // ============================================
     const headerNav = document.querySelector('.header-nav');
@@ -651,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const caseModalProblem = document.querySelector('#caseModalProblem');
     const caseModalSolution = document.querySelector('#caseModalSolution');
     const caseModalTools = document.querySelector('#caseModalTools');
-    activeCaseStudyId = null;
+    let activeCaseStudyId = null;
 
     function renderCaseStudy(projectId) {
         if (!projectId) return;
@@ -779,245 +566,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Toast xabarnoma boshqaruvi
-    const toastNotification = document.querySelector('#toastNotification');
-    const toastMessage = document.querySelector('#toastMessage');
-    let toastTimeout = null;
-
-    const showToast = (message) => {
-        if (!toastNotification || !toastMessage) return;
-        toastMessage.textContent = message;
-        toastNotification.classList.add('is-show');
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-            toastNotification.classList.remove('is-show');
-        }, 3600);
-    };
-
     const downloadCvBtn = document.querySelector('#downloadCvBtn');
     if (downloadCvBtn) {
         downloadCvBtn.addEventListener('click', () => {
             const lang = (typeof currentLang !== 'undefined') ? currentLang : 'uz';
             const dict = (window.portfolioTranslations && window.portfolioTranslations[lang]) ? window.portfolioTranslations[lang] : null;
-            const toastMsg = (dict && dict.hero && dict.hero.cvToast) 
-                ? dict.hero.cvToast 
-                : 'CV muvaffaqiyatli yuklab olinmoqda (PDF)...';
-            showToast(toastMsg);
+            const msg = dict && dict.hero && dict.hero.cvAlert 
+                ? dict.hero.cvAlert 
+                : 'Diyorbek Kimsanov - UI/UX & Frontend CV (Rezyume) tez orada taqdim etiladi.';
+            alert(msg);
         });
     }
-
-    // ============================================
-    // HERO DYNAMIC TYPEWRITER EFFECT
-    // ============================================
-    const heroTypedEl = document.querySelector('#heroTypedText');
-    let typeRoleIndex = 0;
-    let typeCharIndex = 0;
-    let isDeleting = false;
-    let typeTimer = null;
-
-    const getTypedRoles = () => {
-        const lang = currentLang || 'uz';
-        const dict = (window.portfolioTranslations && window.portfolioTranslations[lang]) ? window.portfolioTranslations[lang] : null;
-        if (dict && dict.hero && dict.hero.typedRoles && dict.hero.typedRoles.length > 0) {
-            return dict.hero.typedRoles;
-        }
-        return ['UI/UX dizayner', 'Frontend dasturchi', 'Figma tizimlari mutaxassisi', 'Kreativ veb-arxitektor'];
-    };
-
-    const typeRoleStep = () => {
-        if (!heroTypedEl) return;
-        const roles = getTypedRoles();
-        const currentRole = roles[typeRoleIndex % roles.length];
-
-        if (isDeleting) {
-            typeCharIndex--;
-            heroTypedEl.textContent = currentRole.substring(0, typeCharIndex);
-            if (typeCharIndex <= 0) {
-                isDeleting = false;
-                typeRoleIndex++;
-                typeTimer = setTimeout(typeRoleStep, 450);
-                return;
-            }
-            typeTimer = setTimeout(typeRoleStep, 40);
-        } else {
-            typeCharIndex++;
-            heroTypedEl.textContent = currentRole.substring(0, typeCharIndex);
-            if (typeCharIndex >= currentRole.length) {
-                isDeleting = true;
-                typeTimer = setTimeout(typeRoleStep, 2500);
-                return;
-            }
-            typeTimer = setTimeout(typeRoleStep, 70 + Math.random() * 30);
-        }
-    };
-
-    function updateTypewriterLanguage() {
-        if (heroTypedEl) {
-            if (typeTimer) clearTimeout(typeTimer);
-            isDeleting = false;
-            typeCharIndex = 0;
-            typeRoleIndex = 0;
-            typeRoleStep();
-        }
-    }
-
-    if (heroTypedEl) {
-        typeTimer = setTimeout(typeRoleStep, 900);
-    }
-
-    // ============================================
-    // TESTIMONIALS SLIDER / CAROUSEL CONTROLLER
-    // ============================================
-    const testimonialsSlider = document.querySelector('#testimonialsSlider');
-    const testimonialsTrack = document.querySelector('#testimonialsTrack');
-    const testimonialPrevBtn = document.querySelector('#testimonialPrevBtn');
-    const testimonialNextBtn = document.querySelector('#testimonialNextBtn');
-    const testimonialCurrentNum = document.querySelector('#testimonialCurrentNum');
-    const testimonialTotalNum = document.querySelector('#testimonialTotalNum');
-    const testimonialDots = document.querySelectorAll('.testimonial-dot');
-    const testimonialCards = document.querySelectorAll('.testimonials-track .testimonial-card');
-
-    let currentTestimonialSlide = 0;
-    const totalTestimonialSlides = testimonialCards.length || 3;
-    let testimonialAutoplayTimer = null;
-
-    if (testimonialTotalNum) {
-        testimonialTotalNum.textContent = String(totalTestimonialSlides).padStart(2, '0');
-    }
-
-    const updateTestimonialSlider = (index) => {
-        currentTestimonialSlide = (index + totalTestimonialSlides) % totalTestimonialSlides;
-        if (testimonialsTrack) {
-            testimonialsTrack.style.transform = `translateX(-${currentTestimonialSlide * 100}%)`;
-        }
-        if (testimonialCurrentNum) {
-            testimonialCurrentNum.textContent = String(currentTestimonialSlide + 1).padStart(2, '0');
-        }
-        testimonialDots.forEach((dot, idx) => {
-            if (idx === currentTestimonialSlide) {
-                dot.classList.add('is-active');
-                dot.setAttribute('aria-selected', 'true');
-            } else {
-                dot.classList.remove('is-active');
-                dot.setAttribute('aria-selected', 'false');
-            }
-        });
-    };
-
-    const nextTestimonial = () => updateTestimonialSlider(currentTestimonialSlide + 1);
-    const prevTestimonial = () => updateTestimonialSlider(currentTestimonialSlide - 1);
-
-    if (testimonialNextBtn) testimonialNextBtn.addEventListener('click', nextTestimonial);
-    if (testimonialPrevBtn) testimonialPrevBtn.addEventListener('click', prevTestimonial);
-
-    testimonialDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-            const idx = parseInt(dot.getAttribute('data-index') || '0', 10);
-            updateTestimonialSlider(idx);
-        });
-    });
-
-    const stopTestimonialAutoplay = () => {
-        if (testimonialAutoplayTimer) {
-            clearInterval(testimonialAutoplayTimer);
-            testimonialAutoplayTimer = null;
-        }
-    };
-
-    const startTestimonialAutoplay = () => {
-        stopTestimonialAutoplay();
-        testimonialAutoplayTimer = setInterval(nextTestimonial, 5000);
-    };
-
-    if (testimonialsSlider) {
-        testimonialsSlider.addEventListener('mouseenter', stopTestimonialAutoplay);
-        testimonialsSlider.addEventListener('mouseleave', startTestimonialAutoplay);
-        startTestimonialAutoplay();
-
-        // Touch swipe qo'llab-quvvatlash
-        let touchStartX = 0;
-        let touchEndX = 0;
-        testimonialsSlider.addEventListener('touchstart', (e) => {
-            stopTestimonialAutoplay();
-            if (e.changedTouches && e.changedTouches[0]) {
-                touchStartX = e.changedTouches[0].screenX;
-            }
-        }, { passive: true });
-
-        testimonialsSlider.addEventListener('touchend', (e) => {
-            if (e.changedTouches && e.changedTouches[0]) {
-                touchEndX = e.changedTouches[0].screenX;
-                const diff = touchStartX - touchEndX;
-                if (Math.abs(diff) > 40) {
-                    if (diff > 0) nextTestimonial();
-                    else prevTestimonial();
-                }
-            }
-            startTestimonialAutoplay();
-        }, { passive: true });
-    }
-
-    // ============================================
-    // PROJECT CARDS 3D TILT MICRO-INTERACTIONS
-    // ============================================
-    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-    if (hasFinePointer && projectCards && projectCards.length > 0) {
-        projectCards.forEach(card => {
-            card.addEventListener('pointermove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const percentX = (x - centerX) / centerX;
-                const percentY = (y - centerY) / centerY;
-
-                const rotateX = -percentY * 8; // max 8 gradus
-                const rotateY = percentX * 8;
-
-                card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-8px) scale3d(1.02, 1.02, 1.02)`;
-                card.style.setProperty('--glare-x', `${x}px`);
-                card.style.setProperty('--glare-y', `${y}px`);
-            });
-
-            card.addEventListener('pointerleave', () => {
-                card.style.transform = '';
-            });
-        });
-    }
-
-    // ============================================
-    // MODAL DIALOG FOCUS TRAP (A11Y)
-    // ============================================
-    const trapFocusInModal = (modalElement) => {
-        if (!modalElement) return;
-        const focusableSelectors = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-        modalElement.addEventListener('keydown', (e) => {
-            if (e.key !== 'Tab') return;
-            const focusables = modalElement.querySelectorAll(focusableSelectors);
-            if (focusables.length === 0) return;
-
-            const firstEl = focusables[0];
-            const lastEl = focusables[focusables.length - 1];
-
-            if (e.shiftKey) {
-                if (document.activeElement === firstEl) {
-                    e.preventDefault();
-                    lastEl.focus();
-                }
-            } else {
-                if (document.activeElement === lastEl) {
-                    e.preventDefault();
-                    firstEl.focus();
-                }
-            }
-        });
-    };
-
-    if (caseStudyModal) trapFocusInModal(caseStudyModal);
-    if (mobileDrawerOverlay) trapFocusInModal(mobileDrawerOverlay);
 
     // ============================================
     // 6. LOYIHA NARXI KALKULYATORI (CALCULATOR CONTROLLER)
@@ -1238,8 +797,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalSenderName = document.querySelector('#modalSenderName');
     const modalSenderEmail = document.querySelector('#modalSenderEmail');
 
-    if (successModal) trapFocusInModal(successModal);
-
     // Modalni ochish funksiyasi
     const openModal = (name, email) => {
         if (modalSenderName) modalSenderName.textContent = name || "Do'stim";
@@ -1402,4 +959,129 @@ document.addEventListener('DOMContentLoaded', () => {
             closeQuickConnect();
         }
     });
+
+    // ============================================
+    // 7. MAVZU (DARK / LIGHT MODE) BOSHQARUVI
+    // ============================================
+    const themeToggleBtn = document.querySelector('#themeToggleBtn');
+    const rootHtml = document.documentElement;
+    const THEME_STORAGE_KEY = 'portfolio_theme';
+    const metaThemeColor = document.querySelector('#metaThemeColor');
+
+    const updateThemeMeta = (theme) => {
+        if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', theme === 'light' ? '#f4f5f8' : '#121212');
+        }
+    };
+
+    // Boshlang'ich meta theme-color ni tekshirish
+    updateThemeMeta(rootHtml.getAttribute('data-theme') || 'dark');
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = rootHtml.getAttribute('data-theme') || 'dark';
+            const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            rootHtml.setAttribute('data-theme', nextTheme);
+            localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+            updateThemeMeta(nextTheme);
+        });
+    }
+
+    // ============================================
+    // 8. KO'PTILLILIK (LANGUAGE SWITCHER: UZ / EN)
+    // ============================================
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const LANG_STORAGE_KEY = 'portfolio_lang';
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'uz';
+
+    function getNestedTranslation(obj, path) {
+        return path.split('.').reduce((prev, curr) => (prev ? prev[curr] : undefined), obj);
+    }
+
+    function applyTranslations(lang) {
+        if (!window.portfolioTranslations || !window.portfolioTranslations[lang]) return;
+        const dict = window.portfolioTranslations[lang];
+        currentLang = lang;
+        document.documentElement.setAttribute('lang', lang);
+
+        // Tugmalardagi aktiv holatni yangilash
+        langButtons.forEach(btn => {
+            if (btn.getAttribute('data-lang') === lang) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        // Sahifa sarlavhasini (Title) yangilash
+        if (dict.meta && dict.meta.title) {
+            document.title = dict.meta.title;
+        }
+
+        // Oddiy matn elementlarini [data-i18n] yangilash
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            const translation = getNestedTranslation(dict, key);
+            if (translation !== undefined) {
+                el.textContent = translation;
+            }
+        });
+
+        // HTML elementlarini [data-i18n-html] yangilash
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+            const key = el.getAttribute('data-i18n-html');
+            const translation = getNestedTranslation(dict, key);
+            if (translation !== undefined) {
+                el.innerHTML = translation;
+            }
+        });
+
+        // Placeholder atributlarini [data-i18n-placeholder] yangilash
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            const translation = getNestedTranslation(dict, key);
+            if (translation !== undefined) {
+                el.setAttribute('placeholder', translation);
+            }
+        });
+
+        // Xizmatlar panelini faol karta bo'yicha yangilash
+        const activeCard = document.querySelector('.service-card.is-active') || document.querySelector('.service-card');
+        if (activeCard && typeof updateServiceDetail === 'function') {
+            updateServiceDetail(activeCard);
+        }
+
+        // Agar Case Study modal ochiq bo'lsa, uni ham yangi til bo'yicha darhol yangilash
+        if (activeCaseStudyId && typeof renderCaseStudy === 'function') {
+            renderCaseStudy(activeCaseStudyId);
+        }
+
+        // Kalkulyator hisobini yangi til bo'yicha yangilash
+        if (typeof updateCalculator === 'function') {
+            updateCalculator();
+        }
+
+        // Yuqoriga qaytish va tezkor aloqa tugmalari aria-label
+        if (dict.scrollTop && dict.scrollTop.ariaLabel && scrollTopBtn) {
+            scrollTopBtn.setAttribute('aria-label', dict.scrollTop.ariaLabel);
+        }
+        if (dict.quickConnect && dict.quickConnect.btnText && quickConnectPill) {
+            quickConnectPill.setAttribute('aria-label', dict.quickConnect.btnText);
+        }
+    }
+
+    // Til tugmalarini bosish hodisasi
+    langButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const selectedLang = btn.getAttribute('data-lang');
+            if (selectedLang && selectedLang !== currentLang) {
+                applyTranslations(selectedLang);
+                localStorage.setItem(LANG_STORAGE_KEY, selectedLang);
+            }
+        });
+    });
+
+    // Boshlang'ich yuklashda saqlangan tilni qo'llash
+    applyTranslations(currentLang);
 });
