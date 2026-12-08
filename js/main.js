@@ -78,8 +78,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Fokus tuzog'i (Modal va Drawer uchun A11Y)
+    let lastFocusedElement = null;
+
+    const trapFocusInModal = (container) => {
+        if (!container) return;
+        const focusableSelector = 'a[href]:not([hidden]), button:not([disabled]):not([hidden]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+        container.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab') return;
+            const focusables = Array.from(container.querySelectorAll(focusableSelector))
+                .filter(el => el.offsetParent !== null);
+            if (focusables.length === 0) return;
+
+            const firstEl = focusables[0];
+            const lastEl = focusables[focusables.length - 1];
+
+            if (e.shiftKey && document.activeElement === firstEl) {
+                e.preventDefault();
+                lastEl.focus();
+            } else if (!e.shiftKey && document.activeElement === lastEl) {
+                e.preventDefault();
+                firstEl.focus();
+            }
+        });
+    };
+
+    if (mobileDrawerOverlay) trapFocusInModal(mobileDrawerOverlay);
+
     // Mobil Menyuni ochish va yopish
     const openMobileDrawer = () => {
+        lastFocusedElement = document.activeElement;
         if (mobileDrawerOverlay) {
             mobileDrawerOverlay.classList.add('is-open');
             mobileDrawerOverlay.setAttribute('aria-hidden', 'false');
@@ -89,6 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
             navHamburgerBtn.setAttribute('aria-expanded', 'true');
         }
         document.body.style.overflow = 'hidden';
+        if (drawerCloseBtn) {
+            setTimeout(() => drawerCloseBtn.focus(), 50);
+        }
     };
 
     const closeMobileDrawer = () => {
@@ -101,6 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
             navHamburgerBtn.setAttribute('aria-expanded', 'false');
         }
         document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+            lastFocusedElement = null;
+        }
     };
 
     if (navHamburgerBtn) {
@@ -490,19 +526,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Jonli demo ssilkasini belgilash
+        // Jonli demo ssilkasini belgilash (faqat haqiqiy demoUrl mavjud bo'lganda ko'rsatish)
         if (caseModalDemoBtn) {
-            caseModalDemoBtn.href = data.demoUrl || data.image || '#';
+            if (data.demoUrl) {
+                caseModalDemoBtn.href = data.demoUrl;
+                caseModalDemoBtn.hidden = false;
+            } else {
+                caseModalDemoBtn.removeAttribute('href');
+                caseModalDemoBtn.hidden = true;
+            }
         }
     }
 
+    if (caseStudyModal) trapFocusInModal(caseStudyModal);
+
     function openCaseStudy(projectId) {
+        lastFocusedElement = document.activeElement;
         activeCaseStudyId = projectId;
         renderCaseStudy(projectId);
         if (caseStudyModal) {
             caseStudyModal.classList.add('is-open');
             caseStudyModal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
+            if (caseModalCloseBtn) {
+                setTimeout(() => caseModalCloseBtn.focus(), 50);
+            }
         }
     }
 
@@ -512,6 +560,10 @@ document.addEventListener('DOMContentLoaded', () => {
             caseStudyModal.classList.remove('is-open');
             caseStudyModal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
+        }
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+            lastFocusedElement = null;
         }
     }
 
@@ -566,15 +618,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Toast xabarnoma boshqaruvi
+    const toastNotification = document.querySelector('#toastNotification');
+    const toastMessage = document.querySelector('#toastMessage');
+    let toastTimeout = null;
+
+    const showToast = (message, isError = false) => {
+        if (!toastNotification || !toastMessage) return;
+        toastMessage.textContent = message;
+        toastNotification.classList.toggle('is-error', Boolean(isError));
+        toastNotification.classList.add('is-show');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toastNotification.classList.remove('is-show');
+        }, 3800);
+    };
+
     const downloadCvBtn = document.querySelector('#downloadCvBtn');
     if (downloadCvBtn) {
         downloadCvBtn.addEventListener('click', () => {
             const lang = (typeof currentLang !== 'undefined') ? currentLang : 'uz';
             const dict = (window.portfolioTranslations && window.portfolioTranslations[lang]) ? window.portfolioTranslations[lang] : null;
-            const msg = dict && dict.hero && dict.hero.cvAlert 
-                ? dict.hero.cvAlert 
-                : 'Diyorbek Kimsanov - UI/UX & Frontend CV (Rezyume) tez orada taqdim etiladi.';
-            alert(msg);
+            const msg = (dict && dict.hero && dict.hero.cvToast)
+                ? dict.hero.cvToast
+                : 'CV muvaffaqiyatli yuklab olinmoqda (PDF)...';
+            showToast(msg);
         });
     }
 
@@ -797,14 +865,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalSenderName = document.querySelector('#modalSenderName');
     const modalSenderEmail = document.querySelector('#modalSenderEmail');
 
+    if (successModal) trapFocusInModal(successModal);
+
     // Modalni ochish funksiyasi
     const openModal = (name, email) => {
+        lastFocusedElement = document.activeElement;
         if (modalSenderName) modalSenderName.textContent = name || "Do'stim";
         if (modalSenderEmail) modalSenderEmail.textContent = email || "pochtangiz";
         if (successModal) {
             successModal.classList.add('is-open');
             successModal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden'; // Orqa fon skrollini to'xtatish
+            if (modalOkBtn) {
+                setTimeout(() => modalOkBtn.focus(), 50);
+            }
         }
     };
 
@@ -815,16 +889,96 @@ document.addEventListener('DOMContentLoaded', () => {
             successModal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = ''; // Skrollni qaytarish
         }
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+            lastFocusedElement = null;
+        }
     };
 
     if (contactForm) {
+        const nameInput = document.querySelector('#userName');
+        const emailInput = document.querySelector('#userEmail');
+        const subjectInput = document.querySelector('#userSubject');
+        const messageInput = document.querySelector('#userMessage');
+        const honeypotInput = document.querySelector('#honeypotField');
+        const errorNameEl = document.querySelector('#errorUserName');
+        const errorEmailEl = document.querySelector('#errorUserEmail');
+        const errorMessageEl = document.querySelector('#errorUserMessage');
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const getValidationMsg = (key, fallback) => {
+            const lang = (typeof currentLang !== 'undefined') ? currentLang : 'uz';
+            const dict = (window.portfolioTranslations && window.portfolioTranslations[lang]) ? window.portfolioTranslations[lang] : null;
+            return (dict && dict.contact && dict.contact[key]) ? dict.contact[key] : fallback;
+        };
+
+        const setFieldError = (inputEl, errorEl, message) => {
+            if (!inputEl || !errorEl) return;
+            if (message) {
+                inputEl.classList.add('is-invalid');
+                inputEl.setAttribute('aria-invalid', 'true');
+                errorEl.textContent = message;
+                errorEl.classList.add('is-visible');
+            } else {
+                inputEl.classList.remove('is-invalid');
+                inputEl.removeAttribute('aria-invalid');
+                errorEl.textContent = '';
+                errorEl.classList.remove('is-visible');
+            }
+        };
+
+        const validateContactField = (field) => {
+            if (!field) return true;
+            const val = field.value.trim();
+
+            if (field === nameInput) {
+                const msg = val.length < 2 ? getValidationMsg('errName', "Iltimos, ismingizni kiriting.") : '';
+                setFieldError(nameInput, errorNameEl, msg);
+                return !msg;
+            }
+            if (field === emailInput) {
+                const msg = !emailRegex.test(val) ? getValidationMsg('errEmail', "Iltimos, to'g'ri email manzilini kiriting.") : '';
+                setFieldError(emailInput, errorEmailEl, msg);
+                return !msg;
+            }
+            if (field === messageInput) {
+                const msg = val.length < 10 ? getValidationMsg('errMessage', "Iltimos, xabaringizni batafsilroq yozing.") : '';
+                setFieldError(messageInput, errorMessageEl, msg);
+                return !msg;
+            }
+            return true;
+        };
+
+        [nameInput, emailInput, messageInput].forEach(inputEl => {
+            if (!inputEl) return;
+            inputEl.addEventListener('blur', () => validateContactField(inputEl));
+            inputEl.addEventListener('input', () => {
+                if (inputEl.classList.contains('is-invalid')) {
+                    validateContactField(inputEl);
+                }
+            });
+        });
+
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const nameInput = document.querySelector('#userName');
-            const emailInput = document.querySelector('#userEmail');
-            const subjectInput = document.querySelector('#userSubject');
-            const messageInput = document.querySelector('#userMessage');
+            // Botlardan himoya (Honeypot)
+            if (honeypotInput && honeypotInput.value.trim() !== '') {
+                contactForm.reset();
+                return;
+            }
+
+            const isNameValid = validateContactField(nameInput);
+            const isEmailValid = validateContactField(emailInput);
+            const isMessageValid = validateContactField(messageInput);
+
+            if (!isNameValid || !isEmailValid || !isMessageValid) {
+                const firstInvalid = [nameInput, emailInput, messageInput].find(el => el && el.classList.contains('is-invalid'));
+                if (firstInvalid) firstInvalid.focus();
+                return;
+            }
+
             const submitBtn = contactForm.querySelector('button[type="submit"]');
             const submitBtnText = submitBtn ? submitBtn.querySelector('span') : null;
             const originalText = submitBtnText ? submitBtnText.textContent : 'Xabarni Yuborish';
@@ -833,10 +987,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const email = emailInput ? emailInput.value.trim() : '';
             const subject = subjectInput ? subjectInput.value.trim() : '';
             const message = messageInput ? messageInput.value.trim() : '';
-
-            if (!name || !email || !message) {
-                return;
-            }
 
             // Tugma holatini o'zgartirish (Yuborish jarayoni)
             const lang = (typeof currentLang !== 'undefined') ? currentLang : 'uz';
@@ -873,7 +1023,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 contactForm.reset();
             } catch (error) {
                 console.error('Xabar yuborishda xatolik:', error);
-                alert(errorAlertText);
+                showToast(errorAlertText, true);
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
                 if (submitBtnText) submitBtnText.textContent = originalText;

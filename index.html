@@ -14,7 +14,7 @@
     <meta property="og:url" content="https://diyorbek.uz/">
     <meta property="og:title" content="Portfolio - Kimsanov Diyorbek | UI/UX Dizayner">
     <meta property="og:description" content="Kimsanov Diyorbek — Professional UI/UX dizayner va Frontend dasturchi. Zamonaviy raqamli mahsulotlar va interfeyslar portfoliysi.">
-    <meta property="og:image" content="assets/images/profile-portrait.png">
+    <meta property="og:image" content="https://diyorbek.uz/assets/images/napoleon.jpg">
     <meta property="og:locale" content="uz_UZ">
 
     <!-- Twitter -->
@@ -22,7 +22,7 @@
     <meta name="twitter:url" content="https://diyorbek.uz/">
     <meta name="twitter:title" content="Portfolio - Kimsanov Diyorbek | UI/UX Dizayner">
     <meta name="twitter:description" content="Kimsanov Diyorbek — Professional UI/UX dizayner va Frontend dasturchi. Zamonaviy raqamli mahsulotlar va interfeyslar portfoliysi.">
-    <meta name="twitter:image" content="assets/images/profile-portrait.png">
+    <meta name="twitter:image" content="https://diyorbek.uz/assets/images/napoleon.jpg">
 
     <!-- Sayt belgisi (Favicon) -->
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -45,6 +45,23 @@
     </script>
     <!-- Yagona CSS kirish fayli (Qoidalarga binoan) -->
     <link rel="stylesheet" href="css/main.css">
+    <!-- Qidiruv tizimlari uchun JSON-LD tuzilgan ma'lumotlar -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Diyorbek Kimsanov",
+        "jobTitle": "UI/UX Designer & Frontend Developer",
+        "url": "https://diyorbek.uz/",
+        "image": "https://diyorbek.uz/assets/images/napoleon.jpg",
+        "email": "mailto:ferganafergana66@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Toshkent / Farg'ona",
+            "addressCountry": "UZ"
+        }
+    }
+    </script>
 </head>
 <body>
 
@@ -146,7 +163,7 @@
                 <!-- Tugmalar -->
                 <div class="hero__actions">
                     <button class="btn-primary" id="hireMeBtn" data-i18n="hero.contactBtn">Bog'lanish</button>
-                    <button class="btn-outline" id="downloadCvBtn" data-i18n="hero.cvBtn">CV yuklab olish</button>
+                    <a href="assets/docs/Diyorbek_Kimsanov_CV.pdf" download="Diyorbek_Kimsanov_CV.pdf" class="btn-outline" id="downloadCvBtn" data-i18n="hero.cvBtn">CV yuklab olish</a>
                 </div>
 
                 <!-- Statistika Card (Pastki qism) -->
@@ -179,6 +196,10 @@
                         alt="Napoleon otdagi surati (Napoleon Crossing the Alps)" 
                         class="avatar-image"
                         id="userProfileImg"
+                        width="380"
+                        height="380"
+                        fetchpriority="high"
+                        decoding="async"
                     >
                 </div>
             </div>
@@ -645,6 +666,8 @@
                             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=700&auto=format&fit=crop" 
                             alt="Fintech Dashboard UI" 
                             class="project-img"
+                            loading="lazy"
+                            decoding="async"
                         >
                     </div>
                     <div class="project-content">
@@ -674,6 +697,8 @@
                             src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=700&auto=format&fit=crop" 
                             alt="E-Commerce veb-sayti" 
                             class="project-img"
+                            loading="lazy"
+                            decoding="async"
                         >
                     </div>
                     <div class="project-content">
@@ -703,6 +728,8 @@
                             src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=700&auto=format&fit=crop" 
                             alt="Smart Delivery Mobile App" 
                             class="project-img"
+                            loading="lazy"
+                            decoding="async"
                         >
                     </div>
                     <div class="project-content">
@@ -732,6 +759,8 @@
                             src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=700&auto=format&fit=crop" 
                             alt="Crypto & Web3 Platform" 
                             class="project-img"
+                            loading="lazy"
+                            decoding="async"
                         >
                     </div>
                     <div class="project-content">
@@ -761,6 +790,8 @@
                             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=700&auto=format&fit=crop" 
                             alt="Arxitektura portfoliosi veb-sayti" 
                             class="project-img"
+                            loading="lazy"
+                            decoding="async"
                         >
                     </div>
                     <div class="project-content">
@@ -790,6 +821,8 @@
                             src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=700&auto=format&fit=crop" 
                             alt="Fitness Tracker App" 
                             class="project-img"
+                            loading="lazy"
+                            decoding="async"
                         >
                     </div>
                     <div class="project-content">
@@ -1326,15 +1359,18 @@
 
                 <!-- O'ng ustun: Interaktiv xabar formasi -->
                 <div class="contact-form-card">
-                    <form id="contactForm">
+                    <form id="contactForm" novalidate>
+                        <input type="text" name="_honey" id="honeypotField" class="sr-only-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <div class="form-row">
                             <div class="form-group">
                                 <label class="form-label" for="userName" data-i18n="contact.formNameLabel">Ismingiz *</label>
-                                <input type="text" id="userName" name="name" class="form-input" data-i18n-placeholder="contact.formNamePlaceholder" placeholder="Ismingizni kiriting" required>
+                                <input type="text" id="userName" name="name" class="form-input" data-i18n-placeholder="contact.formNamePlaceholder" placeholder="Ismingizni kiriting" aria-describedby="errorUserName" required>
+                                <span class="form-error-msg" id="errorUserName" aria-live="polite"></span>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="userEmail" data-i18n="contact.formEmailLabel">Email manzilingiz *</label>
-                                <input type="email" id="userEmail" name="email" class="form-input" data-i18n-placeholder="contact.formEmailPlaceholder" placeholder="siz@example.com" required>
+                                <input type="email" id="userEmail" name="email" class="form-input" data-i18n-placeholder="contact.formEmailPlaceholder" placeholder="siz@example.com" aria-describedby="errorUserEmail" required>
+                                <span class="form-error-msg" id="errorUserEmail" aria-live="polite"></span>
                             </div>
                         </div>
 
@@ -1345,7 +1381,8 @@
 
                         <div class="form-group">
                             <label class="form-label" for="userMessage" data-i18n="contact.formMsgLabel">Xabaringiz *</label>
-                            <textarea id="userMessage" name="message" class="form-textarea" data-i18n-placeholder="contact.formMsgPlaceholder" placeholder="Loyihangiz haqida qisqacha yozing..." required></textarea>
+                            <textarea id="userMessage" name="message" class="form-textarea" data-i18n-placeholder="contact.formMsgPlaceholder" placeholder="Loyihangiz haqida qisqacha yozing..." aria-describedby="errorUserMessage" required></textarea>
+                            <span class="form-error-msg" id="errorUserMessage" aria-live="polite"></span>
                         </div>
 
                         <button type="submit" class="form-submit-btn" id="sendMsgBtn">
@@ -1379,7 +1416,7 @@
             <div class="case-modal-scroll">
                 <!-- Rasm va banner -->
                 <div class="case-modal-banner">
-                    <img id="caseModalImage" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="Case Study Banner">
+                    <img id="caseModalImage" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="Case Study Banner" loading="lazy" decoding="async">
                     <div class="case-modal-banner-overlay"></div>
                     <div class="case-modal-badge-pos">
                         <span class="case-modal-badge" id="caseModalBadge">UI/UX Dizayn</span>
@@ -1598,6 +1635,16 @@
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
+
+    <!-- 12. TOAST BILDIRISHNOMA (Toast Notification) -->
+    <div class="toast-notification" id="toastNotification" role="status" aria-live="polite">
+        <div class="toast-content">
+            <div class="toast-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="toast-message" id="toastMessage">CV muvaffaqiyatli yuklab olinmoqda...</span>
+        </div>
+    </div>
 
     <!-- Tarjima ma'lumotlari -->
     <script src="js/translations.js" defer></script>

@@ -27,6 +27,7 @@ window.portfolioTranslations = {
             contactBtn: "Bog'lanish",
             cvBtn: "CV yuklab olish",
             cvAlert: "Diyorbek Kimsanov - UI/UX & Frontend CV (Rezyume) tez orada taqdim etiladi.",
+            cvToast: "CV muvaffaqiyatli yuklab olinmoqda (PDF)...",
             statExpNum: "5+",
             statExpLabel: "Yillik tajriba",
             statProjNum: "20+",
@@ -307,7 +308,10 @@ window.portfolioTranslations = {
             formMsgPlaceholder: "Loyihangiz haqida qisqacha yozing...",
             formSubmitBtn: "Xabarni Yuborish",
             formSubmitting: "Yuborilmoqda...",
-            formErrorAlert: "Kechirasiz, xabarni yuborishda xatolik yuz berdi. Iltimos, to'g'ridan-to'g'ri ferganafergana66@gmail.com manziliga yozing."
+            formErrorAlert: "Kechirasiz, xabarni yuborishda xatolik yuz berdi. Iltimos, to'g'ridan-to'g'ri ferganafergana66@gmail.com manziliga yozing.",
+            errName: "Iltimos, ismingizni kiriting (kamida 2 ta belgi).",
+            errEmail: "Iltimos, to'g'ri email manzilini kiriting.",
+            errMessage: "Iltimos, loyihangiz haqida qisqacha xabar yozing (kamida 10 ta belgi)."
         },
         caseModal: {
             closeLabel: "Yopish",
@@ -478,6 +482,7 @@ window.portfolioTranslations = {
             contactBtn: "Get In Touch",
             cvBtn: "Download CV",
             cvAlert: "Diyorbek Kimsanov - UI/UX & Frontend CV (Resume) will be available soon.",
+            cvToast: "Downloading CV (PDF)...",
             statExpNum: "5+",
             statExpLabel: "Years Experience",
             statProjNum: "20+",
@@ -758,7 +763,10 @@ window.portfolioTranslations = {
             formMsgPlaceholder: "Tell me briefly about your project goals...",
             formSubmitBtn: "Send Message",
             formSubmitting: "Sending...",
-            formErrorAlert: "Sorry, an error occurred while sending your message. Please reach out directly to ferganafergana66@gmail.com."
+            formErrorAlert: "Sorry, an error occurred while sending your message. Please reach out directly to ferganafergana66@gmail.com.",
+            errName: "Please enter your name (at least 2 characters).",
+            errEmail: "Please enter a valid email address.",
+            errMessage: "Please write a brief message about your project (at least 10 characters)."
         },
         caseModal: {
             closeLabel: "Close",
