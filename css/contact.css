@@ -186,6 +186,10 @@
     color: var(--color-text-dim);
 }
 
+.footer-bottom p {
+    margin-bottom: 0;
+}
+
 .footer-bottom a {
     color: var(--color-primary);
     transition: color var(--transition-fast);

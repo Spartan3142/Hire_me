@@ -983,6 +983,7 @@ body,
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    margin-bottom: 0;
 }
 
 /* ============================================
@@ -1250,6 +1251,7 @@ body,
     font-size: 0.92rem;
     line-height: 1.7;
     color: var(--color-text-muted);
+    margin-bottom: 0;
 }
 
 .case-two-col {
@@ -1458,6 +1460,7 @@ body,
     font-size: 0.9rem;
     color: var(--color-text-muted);
     line-height: 1.6;
+    margin-bottom: 0;
 }
 
 .timeline-container {
@@ -1706,6 +1709,7 @@ body,
     font-size: 0.78rem;
     color: var(--color-text-muted);
     line-height: 1.4;
+    margin-bottom: 0;
 }
 
 /* Step 2: Scale pills */
@@ -2133,6 +2137,7 @@ body,
     color: var(--color-text-muted);
     border-top: 1px solid var(--color-divider);
     padding-top: 12px;
+    margin-bottom: 0;
 }
 
 /* ============================================
@@ -2667,7 +2672,7 @@ body,
 }
 
 /* Navigation media query overrides */
-@media (max-width: 992px) {
+@media (max-width: 1120px) {
     .nav-links {
         display: none !important;
     }
@@ -2677,6 +2682,9 @@ body,
     .btn-nav {
         display: none;
     }
+}
+
+@media (max-width: 992px) {
     .quick-connect-widget {
         right: 76px;
         bottom: 20px;
@@ -2937,7 +2945,7 @@ body,
    HERO TYPED TEXT & BLINKING CURSOR
    ============================================ */
 .hero__title-typed {
-    display: inline-block;
+    display: inline;
     color: var(--color-primary);
     background: linear-gradient(135deg, var(--color-primary) 0%, #ff8c33 100%);
     -webkit-background-clip: text;
